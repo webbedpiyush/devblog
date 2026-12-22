@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 36, "Mistral 5: Mostly Notebooks, a Few Bags (Hybrid Attention)", { size: 31 });
+  k.text(512, 76, "(Mistral 5 Nano & Flash, released Dec 17, 2026)", { size: 21 });
+
+  k.person(78, 200, "You / App", { lx: 78, ly: 305, anchor: "middle" });
+  k.arrow(118, 240, 196, 240, { label: "up to 1M\ntokens", lx: 120, ly: 200, size: 15 });
+
+  k.box(205, 115, 790, 300, "", { r: 16 });
+  k.text(600, 142, "Mistral 5 Nano: 40 layers", { size: 20 });
+
+  k.stack(240, 190, 300, 96, "32 x Gated DeltaProduct\n(linear attention)", { size: 18 });
+  k.polaroid(486, 300, 44, 44, "", {}); k.pin(508, 303);
+  k.text(372, 352, "Leonard's notebooks:\nfixed memory, no KV cache", { size: 16 });
+
+  k.text(600, 238, "+", { size: 54 });
+
+  k.stack(660, 190, 300, 96, "8 x Sparse full attention\n(MQA, 1 KV head)", { size: 18 });
+  k.bag(920, 322, 0.32);
+  k.text(792, 352, "Hermione, with an index:\neach token looks at up to 2,048\nearlier tokens, picked by an indexer", { size: 15 });
+
+  k.box(60, 440, 904, 92, "", { r: 10 });
+  k.text(512, 470, "Nano:  95B params, 6.7B active per token  ·  32 notebook + 8 attention layers", { size: 18 });
+  k.text(512, 506, "Flash: 422B params, 24B active per token  ·  40 notebook + 12 attention layers", { size: 18 });
+});
+</script>

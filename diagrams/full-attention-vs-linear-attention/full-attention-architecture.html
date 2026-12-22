@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 38, "Full Attention (Softmax): Look at Everything, Every Time", { size: 32 });
+
+  k.person(70, 100, "Your prompt", { lx: 70, ly: 200, anchor: "middle" });
+  const words = ["The", "cat", "sat", "on", "the", "mat", "because"];
+  words.forEach((w, i) => k.box(200 + i * 92, 118, w === "because" ? 96 : 80, 38, w, { size: 18, r: 8 }));
+  k.box(452, 262, 150, 48, "New token: \"it\"", { size: 18 });
+  k.text(527, 330, "(the query)", { size: 16 });
+  words.forEach((_, i) => k.arrow(527, 262, 240 + i * 92 + (i === 6 ? 8 : 0), 160, { strokeWidth: 1.2 }));
+  k.text(680, 228, "compares itself with\nEVERY earlier word", { size: 17, anchor: "start" });
+
+  k.box(735, 270, 255, 96, "", { r: 10 });
+  k.text(862, 298, "softmax: who matters?", { size: 17 });
+  k.text(862, 336, "\"cat\" 0.81   \"mat\" 0.07\n...everyone else ~0", { size: 15 });
+
+  k.arrow(214, 160, 178, 382, { curve: [168, 268], label: "every word leaves a\nkey + value behind", lx: 18, ly: 300, size: 15 });
+  k.bag(140, 460, 0.85);
+  k.text(212, 452, "KV cache (Hermione's beaded bag)\n+1 key & value per token, per layer.\n1M tokens = one very heavy bag.", { size: 16, anchor: "start" });
+
+  // memory vs context doodle
+  k.line(640, 520, 960, 520);
+  k.line(640, 520, 640, 395);
+  k.arrow(645, 512, 950, 405, { strokeWidth: 2.2 });
+  k.text(800, 543, "context length", { size: 15 });
+  k.text(630, 455, "memory", { size: 15, anchor: "end" });
+  k.text(690, 405, "grows with every token", { size: 16, anchor: "start" });
+});
+</script>

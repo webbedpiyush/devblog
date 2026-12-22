@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 38, "Linear Attention (Gated DeltaProduct): Keep a Fixed Notebook", { size: 31 });
+
+  k.person(95, 118, "Leonard\n(the layer)", { lx: 95, ly: 230, anchor: "middle" });
+  k.box(30, 290, 140, 46, "new token: \"it\"", { size: 17 });
+  k.arrow(172, 313, 318, 280, { label: "one token\nat a time", lx: 196, ly: 262, size: 15 });
+
+  k.box(330, 120, 310, 280, "", { r: 6 });
+  const notes = ["cat = pet", "mat = floor", "sat = past", "it = cat", "on = where", "Teddy = ??", "the = meh", "because..", "Sammy?"];
+  notes.forEach((n, i) => {
+    const x = 346 + (i % 3) * 98, y = 134 + Math.floor(i / 3) * 88;
+    k.polaroid(x, y, 82, 76, n, { size: 12 });
+    k.pin(x + 41, y + 4);
+  });
+  k.text(485, 425, "State = Leonard's polaroid wall\n(fixed size: it never grows)", { size: 17 });
+
+  k.text(668, 140, "1. Read: what does the wall say\n    about this key right now?", { size: 17, anchor: "start" });
+  k.text(668, 212, "2. Fix: erase the wrong part, write\n    the correction (the delta rule)", { size: 17, anchor: "start" });
+  k.text(668, 290, "3. Gate: let old notes fade a little", { size: 17, anchor: "start" });
+  k.box(660, 330, 340, 74, "", { r: 10, stroke: "#1971c2" });
+  k.text(830, 367, "DeltaProduct: do steps 1-2 THREE\ntimes per token (3 keys, 3 values)", { size: 17, color: "#1971c2" });
+
+  k.text(250, 500, "+ same memory at token 10 and token 1,000,000", { size: 18 });
+  k.text(770, 500, "- a small wall can't keep every exact detail", { size: 18 });
+});
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 38, "Full Attention vs. Linear Attention: How LLMs Remember", { size: 34 });
+  k.text(512, 80, "(Re-read Everything vs. Keep a Notebook)", { size: 30 });
+
+  // Left: full attention
+  k.text(255, 140, "Full Attention (Re-read Everything)", { size: 24 });
+  const words = ["The", "cat", "sat", "on", "the", "mat"];
+  words.forEach((w, i) => k.box(30 + i * 75, 185, 64, 36, w, { size: 17, r: 8 }));
+  k.box(190, 300, 90, 44, "\"it\"", { size: 20 });
+  words.forEach((_, i) => k.arrow(235, 300, 62 + i * 75, 224, { strokeWidth: 1.2 }));
+  k.text(300, 322, "checks every\nword, every time", { size: 16, anchor: "start" });
+  k.bag(120, 445, 0.9);
+  k.text(195, 445, "KV cache = Hermione's bag:\ngets heavier with\nevery single token", { size: 17, anchor: "start" });
+
+  // Middle
+  k.zigzag(512, 120, 265);
+  k.text(512, 335, "VS", { size: 64 });
+  k.zigzag(512, 400, 545);
+
+  // Right: linear attention
+  k.text(775, 140, "Linear Attention (Keep a Notebook)", { size: 24 });
+  k.box(560, 230, 90, 44, "\"it\"", { size: 20 });
+  k.arrow(652, 252, 712, 252, { label: "update", lx: 650, ly: 232, size: 15 });
+  k.box(722, 180, 250, 170, "", { r: 6 });
+  [[738, 194], [818, 194], [898, 194], [738, 268], [818, 268], [898, 268]].forEach(([x, y], i) => {
+    k.polaroid(x, y, 62, 66, ["cat", "sat", "mat", "on", "it = cat", "the"][i], { size: 12 });
+    k.pin(x + 31, y + 4);
+  });
+  k.text(847, 382, "State = Leonard's polaroid wall\n(same size forever)", { size: 17 });
+  k.text(775, 470, "Old notes get rewritten,\nnot piled up (the delta rule).", { size: 18 });
+});
+</script>
