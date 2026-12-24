@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 36, "The Body: a Spine That Follows, Feet That Stay Put", { size: 32 });
+
+  // Left: the spine as a chain of nodes behind a steered snout.
+  k.text(250, 92, "Spine: follow the leader", { size: 24 });
+  const pts = [];
+  for (let i = 0; i < 24; i++) {
+    const t = i / 23;
+    pts.push([90 + t * 340, 240 + Math.sin(t * Math.PI * 1.6) * 45]);
+  }
+  pts.forEach(([x, y], i) => {
+    const r = i < 4 ? 10 : i <= 10 ? 9 : Math.max(3, 8 - (i - 10) * 0.45);
+    k.box(x - r, y - r, r * 2, r * 2, "", { r: r * 0.9, strokeWidth: 1.3, fill: i === 0 ? "#ffd8a8" : undefined, fillStyle: "solid" });
+  });
+  k.text(40, 170, "snout: the only\nsteered point", { size: 15, anchor: "start" });
+  k.arrow(70, 192, pts[0][0] - 4, pts[0][1] - 14, { strokeWidth: 1.2 });
+  k.line(pts[4][0], pts[4][1] + 12, pts[4][0] - 10, pts[4][1] + 48, { strokeWidth: 1 });
+  k.text(pts[4][0] - 10, pts[4][1] + 62, "shoulders (4)", { size: 15 });
+  k.line(pts[10][0] + 4, pts[10][1] + 12, pts[10][0] + 30, pts[10][1] + 48, { strokeWidth: 1 });
+  k.text(pts[10][0] + 40, pts[10][1] + 62, "hips (10)", { size: 15 });
+  k.text(pts[19][0], pts[19][1] - 62, "tail lags behind\n(follow-through)", { size: 15 });
+  k.text(250, 455, "every node, every step:\n1. keep its distance\n2. never bend past a limit\n3. tail moves only part way", { size: 17 });
+
+  k.zigzag(512, 110, 520);
+
+  // Right top: the trot that falls out of one rule.
+  k.text(770, 92, "Legs: a trot nobody wrote", { size: 24 });
+  k.box(735, 150, 70, 170, "", { r: 30 });
+  const feet = [[690, 165, "#ffd8a8"], [850, 165, null], [690, 305, null], [850, 305, "#ffd8a8"]];
+  feet.forEach(([x, y, fill]) => {
+    k.line(x < 770 ? 738 : 802, y < 240 ? 190 : 280, x, y);
+    k.box(x - 14, y - 14, 28, 28, "", { r: 12, fill: fill ?? undefined, fillStyle: "solid" });
+  });
+  k.text(960, 235, "planted feet\nnever slide", { size: 15 });
+  k.text(770, 360, "a foot may lift only if its partner across\nthe body and on the same side are down,\nso diagonal pairs (shaded) alternate", { size: 15 });
+
+  // Right bottom: two-bone IK.
+  k.text(645, 450, "root", { size: 15 });
+  k.line(660, 470, 745, 430, { strokeWidth: 2.4 });
+  k.line(745, 430, 820, 500, { strokeWidth: 2.4 });
+  k.line(660, 470, 820, 500, { strokeLineDash: [5, 7], strokeWidth: 1 });
+  k.text(745, 410, "knee", { size: 15 });
+  k.text(835, 515, "foot", { size: 15 });
+  k.text(940, 455, "two-bone IK:\nlaw of cosines\nfinds the knee", { size: 15 });
+});
+</script>

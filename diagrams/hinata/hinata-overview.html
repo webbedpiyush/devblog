@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Virgil"; src: url("Virgil.woff2") format("woff2"); }
+html, body { margin: 0; background: #fff; }
+svg { display: block; width: 1024px; height: 560px; }
+</style>
+<svg id="d" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rough.js"></script>
+<script src="kit.js"></script>
+<script>
+draw((k) => {
+  k.text(512, 38, "hinata: How One Frame Gets Made", { size: 34 });
+  k.text(512, 80, "(four layers, 120 times a second)", { size: 24 });
+
+  const cols = [
+    ["Behaviour", "what does it want?", "bask · look · freeze\nstroll · dart · flee\nstalk · lunge"],
+    ["Locomotion", "where does the\nsnout go?", "wander + space +\nedges + sun + prey\nspring-damped turn"],
+    ["Body", "where is every\nbone?", "24-node spine\nplanted feet, trot\ntwo-bone IK"],
+    ["Drawing", "what pixels\nshow it?", "skin, spots, toes\neyes, shadow\nsun, shade, night"],
+  ];
+  cols.forEach(([name, q, notes], i) => {
+    const x = 40 + i * 250;
+    k.box(x, 140, 190, 64, name, { size: 24 });
+    k.text(x + 95, 240, q, { size: 17, color: "#555" });
+    k.text(x + 95, 330, notes, { size: 17 });
+    if (i < 3) k.arrow(x + 196, 172, x + 244, 172);
+  });
+
+  // What the outside world feeds in.
+  k.text(330, 405, "inputs", { size: 20 });
+  k.box(40, 455, 140, 44, "drifting sun", { size: 17 });
+  k.box(195, 455, 140, 44, "flies you drop", { size: 17 });
+  k.box(350, 455, 140, 44, "your taps", { size: 17 });
+  [110, 265, 420].forEach((x) => k.arrow(x, 452, 140, 376, { strokeWidth: 1.2 }));
+  k.text(560, 477, "-> behaviour picks the next state\n   with odds tilted by warmth & night", { size: 16, anchor: "start" });
+
+  k.clock(880, 470, 34);
+  k.text(880, 530, "fixed 120 Hz step:\nsame motion on any screen", { size: 15 });
+});
+</script>
