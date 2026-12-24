@@ -15,7 +15,7 @@ In case you want to know more about my work, don't forget to follow:
 
 1. [GitHub](https://github.com/webbedpiyush).
 2. [Twitter / X](https://x.com/piyushhcodes).
-3. [LinkedIn](https://www.linkedin.com/in/piyush-tiwari-89543b260/).
+3. [LinkedIn](https://www.linkedin.com/in/piyushtiwarihq/).
 
 For other matters, don't hesitate to contact me via [mail](mailto:professional@webbedpiyush.me) - but don't forget to bring a nice coffee with you.
 

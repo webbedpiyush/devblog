@@ -53,7 +53,7 @@ export default async (post: CollectionEntry<"blog">) => {
           }}>
           <p
             style={{
-              fontSize: 72,
+              fontSize: post.data.title.length > 70 ? 52 : post.data.title.length > 45 ? 62 : 72,
               fontWeight: "bold",
               maxHeight: "84%",
               overflow: "hidden",

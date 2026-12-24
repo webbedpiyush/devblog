@@ -1,7 +1,7 @@
 import type { site, SocialObjects } from "types";
 
 export const SITE: site = {
-  website: "http://localhost:3000/",
+  website: "https://blog.piyushtiwari.engineer/",
   author: "Piyush Tiwari",
   desc: "A devlog containing all my handwritten and exucit blogs",
   title: "Webbedpiyush - Devlog",
@@ -31,7 +31,7 @@ export const SOCIALS: SocialObjects = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/piyush-tiwari-89543b260/",
+    href: "https://www.linkedin.com/in/piyushtiwarihq/",
     linkTitle: ``,
     active: true,
   },
