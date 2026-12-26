@@ -1,6 +1,6 @@
 ---
 author: Piyush Tiwari
-pubDatetime: 2026-12-26T09:30:00Z
+pubDatetime: 2026-12-26T07:30:00Z
 title: "Promptu: Building an Invisible Teleprompter for macOS, Windows and Linux with Tauri 2"
 slug: promptu-invisible-teleprompter
 featured: false
